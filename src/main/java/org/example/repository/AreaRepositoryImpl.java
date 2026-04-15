@@ -55,6 +55,8 @@ public class AreaRepositoryImpl implements IAreaRepository {
 
     @Override
     public void eliminarArea(Integer areaId) {
+        jdbcTemplate.update("UPDATE preguntas_banco SET esp_id = NULL WHERE area_id = ?", areaId);
+        jdbcTemplate.update("UPDATE preguntas_banco SET area_id = NULL WHERE area_id = ?", areaId);
         jdbcTemplate.update("DELETE FROM areas_especificas WHERE area_id = ?", areaId);
         jdbcTemplate.update("DELETE FROM areas_estudio WHERE area_id = ?", areaId);
     }
@@ -98,6 +100,7 @@ public class AreaRepositoryImpl implements IAreaRepository {
 
     @Override
     public void eliminarEspecifica(Integer espId) {
+        jdbcTemplate.update("UPDATE preguntas_banco SET esp_id = NULL WHERE esp_id = ?", espId);
         jdbcTemplate.update("DELETE FROM areas_especificas WHERE esp_id = ?", espId);
     }
 }
