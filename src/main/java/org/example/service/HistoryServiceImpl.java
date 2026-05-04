@@ -40,7 +40,7 @@ public class HistoryServiceImpl implements IHistoryService {
             h.setExternalUrl(request.getUrl());
             h.setYear(request.getYear());
 
-            // 🔥 contar cuántas veces ya abrió este mismo URL
+            //  contar cuántas veces ya abrió este mismo URL
             Long veces = historyRepository.contarPorUsuarioYUrl(
                     request.getUsuarioId(),
                     request.getUrl()
@@ -83,7 +83,7 @@ public class HistoryServiceImpl implements IHistoryService {
         for (History h : historyList) {
 
             HistoryItemDto dto = new HistoryItemDto();
-            dto.setFecha(h.getClickedAt()); // ✅ usa clickedAt
+            dto.setFecha(h.getClickedAt()); //  clickedAt
 
             if (h.getRecursoId() != null) {
                 // INTERNO
@@ -95,7 +95,7 @@ public class HistoryServiceImpl implements IHistoryService {
                     dto.setNivel(r.getNivel());
                     dto.setAnio(r.getAnio());
 
-                    // ✅ CAMBIO CLAVE: getter correcto (camelCase)
+                    //  camelCase
                     String url = r.getUrlArchivo();
                     dto.setUrl((url == null || url.isBlank()) ? "Sin archivo" : url);
 

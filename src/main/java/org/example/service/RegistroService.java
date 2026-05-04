@@ -19,11 +19,8 @@ public class RegistroService {
     private final PasswordEncoder passwordEncoder;
     private final EmailService emailService;
 
-    @Value("${app.public.base-url:http://localhost:4173}")
+    @Value("${app.public.base-url:http://localhost}")
     private String publicBaseUrl;
-
-    @Value("${app.backend.base-url:http://localhost:8080}")
-    private String backendBaseUrl;
 
     public RegistroService(
             IUsuarioRepository usuarioRepository,
@@ -250,17 +247,17 @@ public class RegistroService {
     }
 
     private String construirLinkVerificacion(String token) {
-        String base = backendBaseUrl != null ? backendBaseUrl.trim() : "http://localhost:8080";
+        String base = publicBaseUrl != null ? publicBaseUrl.trim() : "http://localhost";
 
         if (base.endsWith("/")) {
             base = base.substring(0, base.length() - 1);
         }
 
-        return base + "/api/auth/verificar-email?token=" + token;
+        return base + "/verificar-email?token=" + token;
     }
 
     private String construirLinkRecuperacion(String token) {
-        String base = publicBaseUrl != null ? publicBaseUrl.trim() : "http://localhost:4173";
+        String base = publicBaseUrl != null ? publicBaseUrl.trim() : "http://localhost";
 
         if (base.endsWith("/")) {
             base = base.substring(0, base.length() - 1);
