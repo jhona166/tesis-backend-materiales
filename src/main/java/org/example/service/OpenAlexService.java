@@ -15,8 +15,6 @@ public class OpenAlexService {
     // Solo trabajos de Ingeniería (fields/22) y Ciencia de Materiales (fields/25)
     private final String FIELD_FILTER = "primary_topic.field.id:fields/25|fields/22";
 
-
-
     public Map<String, Object> buscarPapers(String query) {
 
         String url = UriComponentsBuilder.fromHttpUrl(BASE_URL)

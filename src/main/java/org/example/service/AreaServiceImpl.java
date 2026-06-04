@@ -35,6 +35,14 @@ public class AreaServiceImpl implements IAreaService {
     }
 
     @Override
+    public AreaEstudioDto actualizarArea(Integer areaId, String nombre) {
+        if (areaId == null) throw new IllegalArgumentException("areaId requerido");
+        String n = cleanNombre(nombre);
+        if (n == null) throw new IllegalArgumentException("Nombre de área requerido");
+        return repo.actualizarArea(areaId, n);
+    }
+
+    @Override
     public void eliminarArea(Integer areaId) {
         if (areaId == null) throw new IllegalArgumentException("areaId requerido");
         repo.eliminarArea(areaId);
@@ -52,6 +60,14 @@ public class AreaServiceImpl implements IAreaService {
         String n = cleanNombre(nombre);
         if (n == null) throw new IllegalArgumentException("Nombre de área específica requerido");
         return repo.crearEspecifica(areaId, n);
+    }
+
+    @Override
+    public AreaEspecificaDto actualizarEspecifica(Integer espId, String nombre) {
+        if (espId == null) throw new IllegalArgumentException("espId requerido");
+        String n = cleanNombre(nombre);
+        if (n == null) throw new IllegalArgumentException("Nombre de área específica requerido");
+        return repo.actualizarEspecifica(espId, n);
     }
 
     @Override

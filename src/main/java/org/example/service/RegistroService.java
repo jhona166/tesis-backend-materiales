@@ -22,6 +22,9 @@ public class RegistroService {
     @Value("${app.public.base-url:http://localhost}")
     private String publicBaseUrl;
 
+    @Value("${app.email.verification.enabled:true}")
+    private boolean emailVerificationEnabled;
+
     public RegistroService(
             IUsuarioRepository usuarioRepository,
             PasswordEncoder passwordEncoder,
@@ -61,14 +64,14 @@ public class RegistroService {
 
         PasswordStrengthValidator.validar(req.getPassword());
 
-        String token = UUID.randomUUID().toString();
+        String rol = req.getRol().trim().toUpperCase();
 
         User u = new User();
         u.setNombre(req.getNombre().trim());
         u.setApellido(req.getApellido().trim());
         u.setCorreo(correo);
         u.setContrasenia(passwordEncoder.encode(req.getPassword()));
-        u.setRol(req.getRol().trim().toUpperCase());
+        u.setRol(rol);
 
         if (req.getSemestre() != null && !req.getSemestre().trim().isEmpty()) {
             u.setSemestre(req.getSemestre().trim().toUpperCase());
@@ -76,16 +79,34 @@ public class RegistroService {
             u.setSemestre(null);
         }
 
-        u.setEmailVerificado(false);
-        u.setEstado("PENDIENTE_VERIFICACION");
-        u.setVerificationToken(token);
-        u.setVerificationExpira(LocalDateTime.now().plusHours(24));
         u.setAprobadoPor(null);
         u.setAprobadoAt(null);
         u.setRechazoMotivo(null);
         u.setComentario(null);
         u.setResetToken(null);
         u.setResetExpira(null);
+
+        if (!emailVerificationEnabled) {
+            u.setEmailVerificado(true);
+            u.setVerificationToken(null);
+            u.setVerificationExpira(null);
+
+            if ("PROFESOR".equals(rol) || "DOCENTE".equals(rol)) {
+                u.setEstado("PENDIENTE_APROBACION");
+            } else {
+                u.setEstado("ACTIVO");
+            }
+
+            usuarioRepository.insertar(u);
+            return;
+        }
+
+        String token = UUID.randomUUID().toString();
+
+        u.setEmailVerificado(false);
+        u.setEstado("PENDIENTE_VERIFICACION");
+        u.setVerificationToken(token);
+        u.setVerificationExpira(LocalDateTime.now().plusHours(24));
 
         usuarioRepository.insertar(u);
 

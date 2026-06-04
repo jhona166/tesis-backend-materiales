@@ -8,9 +8,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface IUserResourceService {
-    // =========================
-    // CRUD BÁSICO
-    // =========================
+
     void crear(UserResource userResource);
 
     void actualizar(UserResource userResource);
@@ -19,27 +17,18 @@ public interface IUserResourceService {
 
     UserResource buscarPorId(Integer id);
 
-    // =========================
-    // BÁSICOS POR USUARIO
-    // =========================
     List<UserResource> buscarPorUsuarioId(Integer usuarioId);
 
     Page<UserResource> buscarPorUsuarioId(Integer usuarioId, Pageable pageable);
 
     long contarPorUsuarioId(Integer usuarioId);
 
-    // =========================
-    // FILTROS POR TIPO: RUTA / FAVORITO / HISTORIAL
-    // =========================
     List<UserResource> buscarPorUsuarioIdYTipo(Integer usuarioId, String tipo);
 
     Page<UserResource> buscarPorUsuarioIdYTipo(Integer usuarioId, String tipo, Pageable pageable);
 
     long contarPorUsuarioIdYTipo(Integer usuarioId, String tipo);
 
-    // =========================
-    // FILTRO POR SEMESTRE / MATERIA
-    // =========================
     List<UserResource> buscarPorUsuarioIdYTipoYSemestre(Integer usuarioId, String tipo, String semestreId);
 
     List<UserResource> buscarPorUsuarioIdYTipoYSemestreYMateria(
@@ -50,9 +39,6 @@ public interface IUserResourceService {
             Integer usuarioId, String tipo, String semestreId, Pageable pageable
     );
 
-    // =========================
-    // VALIDAR / EVITAR DUPLICADO
-    // =========================
     Optional<UserResource> buscarDuplicado(
             Integer usuarioId, Integer recursoId, String semestreId, Integer materiaId, String tipo
     );
@@ -61,9 +47,6 @@ public interface IUserResourceService {
             Integer usuarioId, Integer recursoId, String semestreId, Integer materiaId, String tipo
     );
 
-    // =========================
-    // BORRAR (quitar de favoritos o ruta)
-    // =========================
     void eliminarPorUsuarioRecursoSemestreMateriaTipo(
             Integer usuarioId, Integer recursoId, String semestreId, Integer materiaId, String tipo
     );

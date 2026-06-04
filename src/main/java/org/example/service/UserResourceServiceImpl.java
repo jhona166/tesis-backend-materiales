@@ -19,9 +19,6 @@ public class UserResourceServiceImpl implements IUserResourceService {
         this.userResourceRepository = userResourceRepository;
     }
 
-    // =========================
-    // CRUD BÁSICO
-    // =========================
     @Override
     public void crear(UserResource userResource) {
         userResourceRepository.insertar(userResource);
@@ -42,9 +39,6 @@ public class UserResourceServiceImpl implements IUserResourceService {
         return userResourceRepository.buscarPorId(id);
     }
 
-    // =========================
-    // BÁSICOS POR USUARIO
-    // =========================
     @Override
     public List<UserResource> buscarPorUsuarioId(Integer usuarioId) {
         return userResourceRepository.findByUsuarioId(usuarioId);
@@ -60,9 +54,6 @@ public class UserResourceServiceImpl implements IUserResourceService {
         return userResourceRepository.countByUsuarioId(usuarioId);
     }
 
-    // =========================
-    // FILTROS POR TIPO
-    // =========================
     @Override
     public List<UserResource> buscarPorUsuarioIdYTipo(Integer usuarioId, String tipo) {
         return userResourceRepository.findByUsuarioIdAndTipo(usuarioId, tipo);
@@ -78,9 +69,6 @@ public class UserResourceServiceImpl implements IUserResourceService {
         return userResourceRepository.countByUsuarioIdAndTipo(usuarioId, tipo);
     }
 
-    // =========================
-    // FILTRO POR SEMESTRE / MATERIA
-    // =========================
     @Override
     public List<UserResource> buscarPorUsuarioIdYTipoYSemestre(Integer usuarioId, String tipo, String semestreId) {
         return userResourceRepository.findByUsuarioIdAndTipoAndSemestreId(usuarioId, tipo, semestreId);
@@ -102,9 +90,6 @@ public class UserResourceServiceImpl implements IUserResourceService {
         return userResourceRepository.findByUsuarioIdAndTipoAndSemestreId(usuarioId, tipo, semestreId, pageable);
     }
 
-    // =========================
-    // VALIDAR / EVITAR DUPLICADO
-    // =========================
     @Override
     public Optional<UserResource> buscarDuplicado(
             Integer usuarioId, Integer recursoId, String semestreId, Integer materiaId, String tipo
@@ -123,9 +108,6 @@ public class UserResourceServiceImpl implements IUserResourceService {
         );
     }
 
-    // =========================
-    // BORRAR
-    // =========================
     @Override
     public void eliminarPorUsuarioRecursoSemestreMateriaTipo(
             Integer usuarioId, Integer recursoId, String semestreId, Integer materiaId, String tipo

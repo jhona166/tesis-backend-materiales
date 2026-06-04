@@ -31,8 +31,8 @@ public class OpenAlexController {
             @RequestParam(defaultValue = "relevance") String sort
     ) {
         int safePage = Math.max(1, page);
-        int safePerPage = 20; // fijo en 20
-        int maxPages = 5;     // 5 * 20 = 100
+        int safePerPage = 20; // fijo en 20 x page
+        int maxPages = 5;     // 100 total
 
         if (safePage > maxPages) {
             safePage = maxPages;

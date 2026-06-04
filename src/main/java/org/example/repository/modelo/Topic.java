@@ -11,28 +11,15 @@ public class Topic {
     @SequenceGenerator(name="seq_tema",sequenceName ="seq_tema", allocationSize = 1)
     @Column(name="tem_id")
     private Integer id;
-
-
-
     @ManyToOne
     @JoinColumn(name="tem_subject_id")
     private  Subject subject;
-
-    //@Column(name="tem_subject_id")
-    //private Integer subject_id;
-
     @Column(name= "tem_nombre", nullable = false, length = 100)
     private String nombre;
     @Column(name="tem_descripcion", columnDefinition = "TEXT")
     private String descripcion;
     @Column(name="tem_palabras_clave", length = 255)
     private String palabras_clave;
-
-
-
-
-    //Constructores
-
     public Topic(Integer id, String nombre,
                  String descripcion, String palabras_clave) {
         this.id = id;
@@ -45,10 +32,7 @@ public class Topic {
     public Topic() {
 
     }
-
     //Setters and Getters
-
-
 
     public Integer getId() {
         return id;
@@ -81,8 +65,6 @@ public class Topic {
     public void setPalabras_clave(String palabras_clave) {
         this.palabras_clave = palabras_clave;
     }
-
-
 
     public Subject getSubject() {
         return subject;

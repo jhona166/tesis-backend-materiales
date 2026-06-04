@@ -18,7 +18,6 @@ public class FileStorageService {
 
     private final Path uploadDir;
 
-    // 🔧 El constructor debe llamarse igual que la clase
     public FileStorageService(@Value("${app.files.upload-dir}") String uploadDir) {
         this.uploadDir = Paths.get(uploadDir).toAbsolutePath().normalize();
 
@@ -29,13 +28,9 @@ public class FileStorageService {
         }
     }
 
-    /**
-     * Descarga un PDF desde una URL y lo guarda en disco.
-     * Devuelve solo el nombre del archivo para guardar en Resource.url_archivo
-     */
     public String guardarPdfDesdeUrl(String pdfUrl) {
         try {
-            // Nombre único usando timestamp + nombre real del archivo
+            // Nombre unico usando timestamp + nombre real del archivo
             String fileName = System.currentTimeMillis() + "_" +
                     Paths.get(new URL(pdfUrl).getPath()).getFileName().toString();
 
@@ -52,10 +47,6 @@ public class FileStorageService {
             throw new RuntimeException("Error al descargar o guardar el PDF desde: " + pdfUrl, e);
         }
     }
-
-    /**
-     * Carga un archivo PDF guardado, para devolverlo en un endpoint de descarga.
-     */
     public Resource cargarPdfComoResource(String fileName) {
         try {
             Path filePath = this.uploadDir.resolve(fileName).normalize();

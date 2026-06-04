@@ -2,10 +2,10 @@ package org.example.dto;
 
 public class UserResourceRequest {
     private Integer usuarioId;
-    private Integer recursoId;     // si es recurso interno
-    private String semestreId;     // "PRIMERO", "SEGUNDO"... o "SEMESTRE 1" como tú uses
-    private Integer materiaId;     // id de materia
-    private String tipo;           // "RUTA" | "FAVORITO" | "HISTORIAL"
+    private Integer recursoId;
+    private String semestreId;
+    private Integer materiaId;
+    private String tipo; //
 
     // getters/setters
     public Integer getUsuarioId() { return usuarioId; }

@@ -21,10 +21,6 @@ public class UserResourceRepositoryImpl implements IUserResourceRepository {
 
     @PersistenceContext
     private EntityManager em;
-
-    // =========================
-    // CRUD BÁSICO
-    // =========================
     @Override
     public void insertar(UserResource userResource) {
         em.persist(userResource);
@@ -40,15 +36,10 @@ public class UserResourceRepositoryImpl implements IUserResourceRepository {
         UserResource ur = em.find(UserResource.class, id);
         if (ur != null) em.remove(ur);
     }
-
     @Override
     public UserResource buscarPorId(Integer id) {
         return em.find(UserResource.class, id);
     }
-
-    // =========================
-    // BÁSICOS POR USUARIO
-    // =========================
     @Override
     public List<UserResource> findByUsuarioId(Integer usuarioId) {
         return em.createQuery(
@@ -58,7 +49,6 @@ public class UserResourceRepositoryImpl implements IUserResourceRepository {
                 .setParameter("usuarioId", usuarioId)
                 .getResultList();
     }
-
     @Override
     public Page<UserResource> findByUsuarioId(Integer usuarioId, Pageable pageable) {
         List<UserResource> items = em.createQuery(
@@ -73,7 +63,6 @@ public class UserResourceRepositoryImpl implements IUserResourceRepository {
         long total = countByUsuarioId(usuarioId);
         return new PageImpl<>(items, pageable, total);
     }
-
     @Override
     public long countByUsuarioId(Integer usuarioId) {
         return em.createQuery(
@@ -83,10 +72,6 @@ public class UserResourceRepositoryImpl implements IUserResourceRepository {
                 .setParameter("usuarioId", usuarioId)
                 .getSingleResult();
     }
-
-    // =========================
-    // FILTROS: RUTA / FAVORITO / HISTORIAL
-    // =========================
     @Override
     public List<UserResource> findByUsuarioIdAndTipo(Integer usuarioId, String tipo) {
         return em.createQuery(
@@ -125,9 +110,6 @@ public class UserResourceRepositoryImpl implements IUserResourceRepository {
                 .getSingleResult();
     }
 
-    // =========================
-    // FILTRO POR SEMESTRE / MATERIA
-    // =========================
     @Override
     public List<UserResource> findByUsuarioIdAndTipoAndSemestreId(Integer usuarioId, String tipo, String semestreId) {
         return em.createQuery(
@@ -186,10 +168,6 @@ public class UserResourceRepositoryImpl implements IUserResourceRepository {
 
         return new PageImpl<>(items, pageable, total);
     }
-
-    // =========================
-    // VALIDAR / EVITAR DUPLICADO
-    // =========================
     @Override
     public Optional<UserResource> findByUsuarioIdAndRecursoIdAndSemestreIdAndMateriaIdAndTipo(
             Integer usuarioId, Integer recursoId, String semestreId, Integer materiaId, String tipo
@@ -237,9 +215,6 @@ public class UserResourceRepositoryImpl implements IUserResourceRepository {
         return c != null && c > 0;
     }
 
-    // =========================
-    // BORRAR
-    // =========================
     @Override
     public void deleteByUsuarioIdAndRecursoIdAndSemestreIdAndMateriaIdAndTipo(
             Integer usuarioId, Integer recursoId, String semestreId, Integer materiaId, String tipo

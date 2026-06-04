@@ -16,7 +16,7 @@ public class History {
     @Column(name = "his_usuario_id", nullable = false)
     private Integer usuarioId;
 
-    // ✅ Debe ser nullable en BD y aquí
+    //  Debe ser nullable en BD y aquí
     @Column(name = "his_recurso_id", nullable = true)
     private Integer recursoId;
 

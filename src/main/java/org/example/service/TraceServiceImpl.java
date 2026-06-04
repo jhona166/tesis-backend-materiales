@@ -31,8 +31,8 @@ public class TraceServiceImpl implements ITraceService {
         int mins = onlineMinutes <= 0 ? 5 : onlineMinutes;
         LocalDateTime limite = LocalDateTime.now().minusMinutes(mins);
 
-        // ✅ Si tu rol en BD es "ESTUDIANTE", usará eso.
-        // ✅ Si tu rol en BD es "USUARIO", hace fallback automático.
+        //  Si tu rol en BD es "ESTUDIANTE", usará eso.
+        //  Si tu rol en BD es "USUARIO", hace fallback automático.
         List<TraceResumenDto> list = traceRepository.listarResumenPorRol("ESTUDIANTE");
         if (list == null || list.isEmpty()) {
             list = traceRepository.listarResumenPorRol("USUARIO");

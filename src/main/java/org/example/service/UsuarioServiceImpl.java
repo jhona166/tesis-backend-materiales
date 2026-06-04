@@ -6,6 +6,7 @@ import org.example.repository.IUserResourceRepository;
 import org.example.repository.IUsuarioRepository;
 import org.example.repository.PreguntaApoyoEstudianteRepository;
 import org.example.repository.modelo.User;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,6 +22,9 @@ public class UsuarioServiceImpl implements IUsuarioService {
     private final IHistoryRepository historyRepository;
     private final IUserResourceRepository userResourceRepository;
     private final PreguntaApoyoEstudianteRepository preguntaApoyoEstudianteRepository;
+
+    @Value("${app.email.verification.enabled:true}")
+    private boolean emailVerificationEnabled;
 
     public UsuarioServiceImpl(IUsuarioRepository usuarioRepository,
                               PasswordEncoder passwordEncoder,
@@ -48,6 +52,7 @@ public class UsuarioServiceImpl implements IUsuarioService {
 
         String correo = user.getCorreo().trim().toLowerCase();
         User existente = usuarioRepository.buscarPorCorreo(correo);
+
         if (existente != null) {
             throw new IllegalArgumentException("Ya existe un usuario con ese correo.");
         }
@@ -93,13 +98,11 @@ public class UsuarioServiceImpl implements IUsuarioService {
             throw new IllegalArgumentException("No existe el usuario con id: " + id);
         }
 
-        // Borrar dependencias primero
         traceRepository.deleteByUsuarioId(id);
         historyRepository.deleteByUsuarioId(id);
         userResourceRepository.deleteByUsuarioId(id);
         preguntaApoyoEstudianteRepository.deleteByUsuarioId(id);
 
-        // Finalmente borrar usuario
         usuarioRepository.eliminar(id);
     }
 
@@ -128,6 +131,7 @@ public class UsuarioServiceImpl implements IUsuarioService {
         if (correo == null || correo.trim().isEmpty()) {
             return null;
         }
+
         return usuarioRepository.buscarPorCorreo(correo.trim().toLowerCase());
     }
 
@@ -142,11 +146,13 @@ public class UsuarioServiceImpl implements IUsuarioService {
         }
 
         User u = usuarioRepository.buscarPorCorreo(correo.trim().toLowerCase());
+
         if (u == null) {
             throw new IllegalArgumentException("Credenciales inválidas.");
         }
 
         String guardada = u.getContrasenia();
+
         if (guardada == null || guardada.isBlank()) {
             throw new IllegalArgumentException("Credenciales inválidas.");
         }
@@ -182,8 +188,10 @@ public class UsuarioServiceImpl implements IUsuarioService {
             throw new IllegalArgumentException("Tu solicitud fue rechazada.");
         }
 
-        if ("PENDIENTE_VERIFICACION".equals(estado) || !emailVerificado) {
-            throw new IllegalArgumentException("Debes verificar tu correo antes de iniciar sesión.");
+        if (emailVerificationEnabled) {
+            if ("PENDIENTE_VERIFICACION".equals(estado) || !emailVerificado) {
+                throw new IllegalArgumentException("Debes verificar tu correo antes de iniciar sesión.");
+            }
         }
 
         if (("PROFESOR".equals(rol) || "DOCENTE".equals(rol))
@@ -191,14 +199,21 @@ public class UsuarioServiceImpl implements IUsuarioService {
             throw new IllegalArgumentException("Tu cuenta docente está pendiente de aprobación.");
         }
 
-        if (!estado.isBlank() && !"ACTIVO".equals(estado)) {
+        if (!estado.isBlank()
+                && !"ACTIVO".equals(estado)
+                && !"PENDIENTE_VERIFICACION".equals(estado)) {
             throw new IllegalArgumentException("Tu cuenta no está activa.");
         }
     }
 
     private boolean esHashBCrypt(String value) {
-        if (value == null) return false;
-        return value.startsWith("$2a$") || value.startsWith("$2b$") || value.startsWith("$2y$");
+        if (value == null) {
+            return false;
+        }
+
+        return value.startsWith("$2a$")
+                || value.startsWith("$2b$")
+                || value.startsWith("$2y$");
     }
 
     private String norm(String value) {

@@ -19,14 +19,6 @@ public class IntelligentSearchService {
         this.historyRepository = historyRepository;
     }
 
-    /**
-     * Búsqueda inteligente:
-     * 1) Filtra por texto, asignatura, tema, nivel y tipo (JPQL de ResourcesRepositoryImpl).
-     * 2) Reordena los resultados combinando:
-     *    - Coincidencia de texto en título / resumen.
-     *    - Popularidad global del recurso (clics totales).
-     *    - Preferencias personales del usuario (clics del usuario).
-     */
     public List<Resource> buscarInteligente(String q,
                                             Integer subjectId,
                                             Integer topicId,
@@ -51,12 +43,6 @@ public class IntelligentSearchService {
         return base;
     }
 
-    /**
-     * Calcula la puntuación total de un recurso:
-     *  - textScore: qué tan bien coincide con la query (título y resumen).
-     *  - historyScore: clicks globales + clicks del usuario.
-     *  Se combinan con un peso: 70% texto, 30% historial.
-     */
     private double calcularScore(Resource r, String queryLower, Integer usuarioId) {
         // --- 1) Score por coincidencia de texto ---
         double textScore = 0.0;
